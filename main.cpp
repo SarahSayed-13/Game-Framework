@@ -10,6 +10,10 @@
 #include "Diamond_Game.h"
 #include "Misere_Game.h"
 #include"TicTacToe.h"
+#include "SUS_Game.h"
+#include <iomanip>
+#include <vector>
+#include "FourInRow.h"
 #include <memory>
 #include <limits>
 #include <string>
@@ -26,6 +30,8 @@ enum GameChoice {
     MISERE_GAME = 8,
     WORD_TIC_TAC_TOE = 9,
     FIVE_TIC_TAC_TOE = 10,
+    SUS_GAME = 11,
+    FourInRow_GAME = 12,
     EXIT = 0
 };
 
@@ -114,7 +120,7 @@ void play_Word_Tic_Tac_Toe()
     auto board =make_shared<Word_Tic_Tac_Toe>();
     auto players =ui->setup_players();
 
-    GameEngine<char> game(board,players,ui);
+    bgf::GameEngine<char> game(board,players,ui);
 
     game.run();
 }
@@ -126,7 +132,28 @@ void play_5x5_Tic_Tac_Toe()
     auto board = make_shared<Tic_Tac_Toe>();
     auto players = ui ->setup_players();
 
-    GameEngine<char> game(board, players, ui);
+    bgf::GameEngine<char> game(board, players, ui);
+
+    game.run();
+}
+void play_SUS_Game() {
+    auto ui = std::make_shared<SUSConsoleUI>();
+    auto board = std::make_shared<SUSBoard>();
+
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+
+    game.run();
+}
+
+void play_FourInRow() {
+    auto ui = std::make_shared<FourInARowConsoleUI>();
+    auto board = std::make_shared<FourInARowBoard>();
+
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
 
     game.run();
 }
@@ -146,6 +173,8 @@ int main() {
         cout << "8.  Misere Tic-Tac-Toe\n";
         cout << "9.  Word Tic-Tac-Toe\n";
         cout << "10. 5x5 Tic-Tac-Toe\n";
+        cout << "11. SUS Game\n";
+        cout << "12. Four In A Row\n";
         cout << "0.  Exit\n"; 
         cout << "Choose a game : ";
 
@@ -200,7 +229,20 @@ int main() {
                 play_5x5_Tic_Tac_Toe();
                 break;
             }
-            case EXIT:
+            
+            case GameChoice::SUS_GAME:
+            {
+                play_SUS_Game();
+                break;
+            }
+            
+           case GameChoice::FourInRow_GAME:
+            {
+            play_FourInRow();
+            break; 
+            }
+ 
+            case GameChoice::EXIT: 
                 cout << "Exiting the program.\n";
                 return 0;
 
