@@ -5,6 +5,8 @@
 #include "Infinity_Game.h"
 #include "BoardGame_Framework.h"
 #include "PyramidTicTacToe.h"
+#include "Diamond_Game.h"
+#include "Misere_Game.h"
 #include"TicTacToe.h"
 #include <memory>
 #include <limits>
@@ -18,6 +20,8 @@ enum GameChoice {
     Infinity_GAME = 4,
     TIC_TAC_TOE= 5,
     PYRAMID_TIC_TAC_TOE=6,
+    DIAMOND_GAME = 7,
+    MISERE_GAME = 8,
     EXIT = 0
 };
 
@@ -75,6 +79,31 @@ void play_Tic_Tac_Toe(){
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_diamond()
+{
+    auto ui = std::make_shared<DiamondConsoleUI>();
+    auto board = std::make_shared<DiamondBoard>();
+
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+
+    game.run();
+}
+
+void play_misere() {
+
+    auto ui = std::make_shared<MisereConsoleUI>();
+    auto board = std::make_shared<MisereBoard>();
+
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+
+    game.run();
+}
+
+
 
 
 int main() {
@@ -88,6 +117,8 @@ int main() {
         cout << "4. Infinity Tic-Tac-Toe\n";
         cout<<  "5. 4x4 Tic_Tac_Toe\n";
         cout<<  "6. Pyramid_Tic_Tac_Toe\n";
+        cout << "7. Diamond Tic-Tac-Toe\n";
+        cout << "8. Misere Tic-Tac-Toe\n";
         cout << "0. Exit\n"; 
         cout << "Choose a game : ";
 
@@ -122,6 +153,14 @@ int main() {
              case TIC_TAC_TOE:
              play_Tic_Tac_Toe();
              break;
+
+            case DIAMOND_GAME:
+                play_diamond();
+                break;
+
+            case MISERE_GAME:
+                play_misere();
+                break;
 
             case EXIT:
                 cout << "Exiting the program.\n";
